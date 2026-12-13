@@ -3,7 +3,7 @@
 An Amiga 500 / 600 / 1200 core for the [Game Bub](https://gamebub.net/) handheld,
 ported from [Minimig-AGA_MiSTer](https://github.com/MiSTer-devel/Minimig-AGA_MiSTer)
 to the [Game Bub core framework](https://docs.gamebub.net/developing-cores/overview/)
-(v1.1.0-beta5).
+(v1.1.0).
 
 The chipset (OCS, ECS, AGA), the CIAs, Paula's audio and floppy controller and both
 CPUs (fx68k for the 68000, TG68K for the 68010 and 68EC020) are the MiSTer core's own
@@ -214,8 +214,9 @@ Disk images are written back to the microSD card when the core is exited (or the
 Bub is switched off), with the Amiga's changes, like a real disk. Exit through the menu
 before switching off to be sure.
 
-The core is built with framework v1.1.0-beta5 and needs a firmware of that beta or
-later (the forks above are built on it). A loaded disk image is always reported at its full size when it is saved
+The core is built with framework v1.1.0 (its hardware sources are those of
+v1.1.0-beta5) and needs firmware 1.1.0-beta5 or later (the forks above are built on
+that beta or on 1.1.0). A loaded disk image is always reported at its full size when it is saved
 (firmware 1.1.0-beta3 rewrote a file with as many bytes as the core reported, so a 0
 would have emptied it). The release firmware may report an error on exit for Disks 2 to
 4 that were not selected; the selected disks are still saved, and the fork skips the

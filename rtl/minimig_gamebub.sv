@@ -595,6 +595,7 @@ wire        cpu_nrst_out;
 wire  [3:0] cpu_cacr;
 wire [31:0] cpu_nmi_addr;
 wire        cpu_rst;
+wire        cpu_hlt;       // the CPU is halted (the Game Bub menu has the focus, or gb_boot's sequence)
 
 wire  [2:0] chip_ipl;
 wire        chip_dtack;
@@ -914,6 +915,7 @@ minimig minimig
 	._cpu_dtack   (chip_dtack       ),
 	._cpu_reset   (cpu_rst          ),
 	._cpu_reset_in(cpu_nrst_out     ),
+	.cpu_halt     (cpu_hlt          ),
 	.nmi_addr     (cpu_nmi_addr     ),
 	.ovr          (                 ),
 	.cart_ar      (cart_ar          ),

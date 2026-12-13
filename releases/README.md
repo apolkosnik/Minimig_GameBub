@@ -3,13 +3,14 @@
 Two cores, each a complete directory to copy to `/cores/` on the microSD card (add a
 Kickstart ROM, see the top-level README):
 
-* `apolkosnik.Minimig/`: the standard core (68000 to 68030), v0.11.0;
-* `apolkosnik.Minimig040/`: the AP68040 build variant (`variants/ap68040`), v0.5.0. It
+* `apolkosnik.Minimig/`: the standard core (68000 to 68030), v0.11.1;
+* `apolkosnik.Minimig040/`: the AP68040 build variant (`variants/ap68040`), v0.5.1. It
   is a core of its own on the card, next to the standard one.
 
 Built with Vivado 2018.3 (`tools/build_vivado2018.sh`, `tools/build_variant.sh ap68040`)
-and framework v1.1.0-beta5: they need a firmware that calls itself 1.1.0-beta5 or later
-(`min_firmware`). Timing: worst setup slack +0.096 ns (standard) and +0.143 ns (68040),
+and framework v1.1.0 (its hardware sources are v1.1.0-beta5's): they need a firmware
+that calls itself 1.1.0-beta5 or later (`min_firmware`). Timing: worst setup slack
++0.088 ns (standard) and +0.059 ns (68040),
 no hold violations. Block RAM: 130 and 131 of the FPGA's 135.
 
 The network, a keyboard or a mouse on the dock and the mouse's wheel need the firmware
@@ -19,6 +20,21 @@ forks (top-level README): the handheld's at commit `f1b9bec4` or later
 without them: no A2065 in the Amiga's list of boards, no dock keyboard or mouse. A
 second dock mouse (the mouse in port 2) needs the handheld's branch `minimig-mouse2`
 (commit `bbead72d` or later; `falcon-input-mouse2` with the Falcon core's input too).
+
+## v0.11.1 (68040 core v0.5.1)
+
+* **The Amiga goes on after the Game Bub menu.** Home opened the menu and the game
+  never came back when it closed (every CPU): the CPU had started its next chip bus
+  cycle under the menu's halt, and the bus bridge (MiSTer's) ended a halt only between
+  cycles, so the bus stayed halted. It now ends with the menu (patch `0018`), and the
+  waiting cycle is answered then. On the 68040 core the CPU's bus watchdog no longer
+  counts while the menu is open: it gave a bus error after 37 ms of menu.
+* Framework v1.1.0 (the hardware it generates is v1.1.0-beta5's, unchanged).
+
+Tested in simulation: both cores' full suites (68 and 67 tests) passed on these
+sources, with new tests that open the menu over a program running on the chip bus and
+close it without a Reset (they froze on the 68000, the 68030 and the 68040 before the
+fix). On a Game Bub: not yet.
 
 ## v0.11.0 (68040 core v0.5.0)
 

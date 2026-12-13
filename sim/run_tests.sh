@@ -109,6 +109,11 @@
 #   menu_*  the Game Bub menu over a running Amiga: the CPU halted while the
 #           menu has the focus, the Reset action, the CPU running again when
 #           the menu closes, at four moments of the floppy server's poll
+#   pause_* pausetest.rom: the menu opened over a program that runs on the
+#           chip bus and closed again, no Reset: the program must go on
+#           where it was (no exception, the frames counted to the end).
+#           pause_000 the 68000, pause_030 the 68030 (the 68040 in a
+#           variant's tree, both)
 #   floppy  wrtest.rom: a track written with disk DMA, decoded into the
 #           image, saved on exit (CoreHalt, FileReadStart/End)
 #   ide_*   idetest.rom: the Gayle IDE port with hard disk images served by
@@ -283,6 +288,15 @@ for t in 520.00 521.11 523.29 525.13; do
 		--check-halt 510:0 --focus $t:0 --check-halt 550:1 --hwrite 560.$((MENUN * 23)):1040:1 --check-halt 595:1 \
 		--focus 600:1 --check-halt 650:0 --expect-resets 1 ${Z3CHK//790:/990:} --check-word 990:104:FFFF:$MENU104
 done
+# pause_*: the menu open for 100 ms over pausetest.rom, which reads the beam
+# counter and writes chip RAM all the time, and closed again without a
+# Reset. (The CPU's cycle that waited under the halt kept AS asserted, and
+# the bridge ended a halt only with AS negated: the bus stayed halted for
+# ever and the Amiga froze when the menu closed. The 68040 took a bus error
+# from its watchdog after 37 ms of menu as well.)
+PAUSECHK="--check-halt 690:0 --focus 700:0 --check-halt 750:1 --focus 800:1 --check-halt 850:0 --expect-resets 0 --check-word 1490:100:FFFF:600D --check-word 1490:102:FFFF:0000"
+run pause_000 --kick asm/pausetest.rom --ms 1500 $PAUSECHK
+run pause_030 --kick asm/pausetest.rom --ms 1500 --set 1044=2 --set 1048=4 --set 104C=8 $PAUSECHK
 # rtgtest.rom: the RTG board (68030): registers at both addresses, the
 # palette, nine modes (8 bit palette, 16 bit 565 and 1555, 24 bit, 32 bit;
 # unaligned bases and strides, scaled up and down, 1280 x 720 one to one,

@@ -107,11 +107,18 @@ DOUT   -------------------------------------------------<___________________>---
 */
 
 // halt is enabled when halt request comes in and cpu bus is idle
+// Game Bub port: and it ends as soon as the request does (no host access
+// under way), the CPU's bus idle or not. The Game Bub halts a running CPU
+// while its menu is open; the CPU then starts its next cycle and waits with
+// AS asserted for a DTACK the halted bus never gives. Waiting for AS to go
+// before the end of the halt, the bus stayed halted for ever and the Amiga
+// froze. The waiting cycle is taken up by the bus once the halt is over (a
+// long wait state for the CPU).
 reg halt=0;
 always @ (posedge clk) begin
 	if (clk7_en) begin
 		if (_as && cpu_halt) halt <= #1 1'b1;
-		else if (_as && !cpu_halt) halt <= #1 1'b0;
+		else if (!cpu_halt && host_cs == 1'b0) halt <= #1 1'b0;
 	end
 end
 
