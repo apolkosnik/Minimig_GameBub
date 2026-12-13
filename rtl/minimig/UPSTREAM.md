@@ -102,3 +102,4 @@ Change `patches/minimig/*.patch` and re-run the import instead.
 - `0015-toccata-volume-table-as-constants.patch`
 - `0016-toccata-autocalibration-at-every-mode-change.patch`
 - `0017-userio-joystick-line-changes-counted-once.patch`
+- `0018-cpu-halt-ends-with-a-cycle-waiting.patch`

@@ -163,6 +163,7 @@ module minimig
 	output 	     _cpu_dtack,  // m68k data acknowledge
 	output 	     _cpu_reset,  // m68k reset
 	input 	     _cpu_reset_in,//m68k reset in
+	output        cpu_halt,    // Game Bub port: the CPU is halted (userio's CPU halt: the host has the chip bus)
 	input  [31:0] nmi_addr,    // m68k NMI address
 	output 	     ovr,         // NMI address decoding override
 	input         cart_ar,     // the cartridge is the Action Replay (AR5, DeMoN v2), not HRTmon
@@ -464,6 +465,7 @@ wire        bls;					//blitter slowdown - required for sharing bus cycles betwee
 
 wire        cpurst;
 wire        cpuhlt;
+assign      cpu_halt = cpuhlt;
 
 wire        int7;					//int7 interrupt request from Action Replay
 wire  [2:0] _iplx;			   //interrupt request lines from Paula
