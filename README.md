@@ -83,7 +83,7 @@ keyboard and a USB or Bluetooth mouse on the dock are the Amiga's:
   to 0x103C; a second mouse's to 0x1020 / 0x1024 and 0x1028, by the handheld firmware
   fork's branch [`minimig-mouse2`](https://github.com/apolkosnik/gamebub/tree/minimig-mouse2)
   (commit `bbead72d` or later; `falcon-input-mouse2` is the same on the branch with
-  the Falcon core's input). An older one drops the second mouse's reports; the dock
+  the Falcon core's input, and `falcon-input-mouse2-1.1.0` that on firmware 1.1.0). An older one drops the second mouse's reports; the dock
   firmware is the same for both. The wheel is the one of MiSTer's Minimig: the Amiga reads the sum of the
   clicks in the low byte of `$DFF1F0`, so it needs a wheel driver made for MiSTer or
   the Minimig (AmigaOS has none of its own).

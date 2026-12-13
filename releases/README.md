@@ -3,8 +3,8 @@
 Two cores, each a complete directory to copy to `/cores/` on the microSD card (add a
 Kickstart ROM, see the top-level README):
 
-* `apolkosnik.Minimig/`: the standard core (68000 to 68030), v0.11.1;
-* `apolkosnik.Minimig040/`: the AP68040 build variant (`variants/ap68040`), v0.5.1. It
+* `apolkosnik.Minimig/`: the standard core (68000 to 68030), v0.11.2;
+* `apolkosnik.Minimig040/`: the AP68040 build variant (`variants/ap68040`), v0.5.2. It
   is a core of its own on the card, next to the standard one.
 
 Built with Vivado 2018.3 (`tools/build_vivado2018.sh`, `tools/build_variant.sh ap68040`)
@@ -19,7 +19,21 @@ forks (top-level README): the handheld's at commit `f1b9bec4` or later
 (`apolkosnik/dock-firmware`, branch `usb-mouse`). With the stock firmware the cores run
 without them: no A2065 in the Amiga's list of boards, no dock keyboard or mouse. A
 second dock mouse (the mouse in port 2) needs the handheld's branch `minimig-mouse2`
-(commit `bbead72d` or later; `falcon-input-mouse2` with the Falcon core's input too).
+(commit `bbead72d` or later; `falcon-input-mouse2` with the Falcon core's input too, and
+`falcon-input-mouse2-1.1.0` that on firmware 1.1.0).
+
+## v0.11.2 (68040 core v0.5.2)
+
+* The cores are v0.11.1's, the same bitstreams; only the versions in `core.json`
+  changed. The release goes with a new handheld firmware file: firmware 1.1.0 with the
+  fork's additions (branch `falcon-input-mouse2-1.1.0`, commit `1bcaf8d4`), where
+  v0.11.1's was 1.1.0-beta5. New in it: the official v1.1.0, and the file browser no
+  longer runs out of memory in a large directory (it crashed there: the file-transfer
+  buffer, enlarged to 64 KiB, is 32 KiB again). The cores still run on 1.1.0-beta5 or
+  later.
+
+Tested: the firmware's own tests (89) passed and it was flashed to a Game Bub; the
+large directory has not been reported on yet.
 
 ## v0.11.1 (68040 core v0.5.1)
 
